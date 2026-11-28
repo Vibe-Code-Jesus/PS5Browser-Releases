@@ -15,7 +15,7 @@ def validate(root):
     asset=root/name;data=asset.read_bytes()
     assert 1024<len(data)<=134217728 and len(data)==doc['size'] and sha(data)==doc['sha256'],'ZIP integrity mismatch'
     allowed={'eboot.bin','sce_sys/param.json','sce_sys/icon0.png','sce_module/libc.prx','assets/ps5browser.elf','assets/native-recovery.elf','assets/build-info.json','PREVIEW.txt','THIRD-PARTY-NOTICES.txt'}
-    licenses={'miniz-LICENSE','FFmpeg-n7.0.1-COPYING.GPLv2','FFmpeg-n7.0.1-LICENSE.md','dav1d-1.5.3-COPYING','mbedtls-LICENSE','native-boilerplate-GPL-3.0.txt','openlibm-0.8.6-LICENSE.md','qrcode-LICENSE.txt','unrar-license.txt','x264-stable-COPYING','zlib-LICENSE'}
+    licenses={'QRCode-MIT.txt','qrcode-terminal-LICENSE','miniz-LICENSE','FFmpeg-n7.0.1-COPYING.GPLv2','FFmpeg-n7.0.1-LICENSE.md','dav1d-1.5.3-COPYING','mbedtls-LICENSE','native-boilerplate-GPL-3.0.txt','openlibm-0.8.6-LICENSE.md','qrcode-LICENSE.txt','unrar-license.txt','x264-stable-COPYING','zlib-LICENSE'}
     with zipfile.ZipFile(asset) as z:
         assert 8<=len(z.infolist())<=40
         names=set();total=0

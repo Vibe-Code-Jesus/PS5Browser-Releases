@@ -1,10 +1,10 @@
 {
   "repository": "Vibe-Code-Jesus/PS5Browser-Releases",
   "title_id": "PPSA99257",
-  "version": "01.000.010",
-  "core_version": "4.4.25.8",
-  "tag": "native-v01.000.010",
-  "asset": "PS5Browser-Native-01.000.010-Preview.zip",
-  "size": 22682885,
-  "sha256": "44fc31c3d7a80ed285c804070c399f992b61d7c623067ac2eba4ef44a43e26e5"
+  "version": "01.000.011",
+  "core_version": "4.4.25.9",
+  "tag": "native-v01.000.011",
+  "asset": "PS5Browser-Native-01.000.011-Preview.zip",
+  "size": 25349237,
+  "sha256": "9e1e98b22a54832ce52f14ae570e6b6ebf0759f00bc822b906ae074ebaacbf38"
 }
