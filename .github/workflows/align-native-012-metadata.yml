@@ -1,0 +1,22 @@
+name: Align 01.000.012 release metadata
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  align-tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Point the release tag at the matching public metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current_ref=$(gh api repos/Vibe-Code-Jesus/PS5Browser-Releases/git/ref/tags/native-v01.000.012 --jq .object.sha)
+          case "$current_ref" in
+            766240273c6bdf97858877447704db48e4a2e1cd|8e3029461121b3abda55fddafc2553a30d4ee3fd) ;;
+            *) echo "Unexpected release tag; no changes made."; exit 1 ;;
+          esac
+          gh api --method PATCH repos/Vibe-Code-Jesus/PS5Browser-Releases/git/refs/tags/native-v01.000.012 -f sha=8e3029461121b3abda55fddafc2553a30d4ee3fd -F force=true
+          test "$(gh api repos/Vibe-Code-Jesus/PS5Browser-Releases/git/ref/tags/native-v01.000.012 --jq .object.sha)" = 8e3029461121b3abda55fddafc2553a30d4ee3fd
