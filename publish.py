@@ -89,7 +89,10 @@ def publish(root,doc,asset):
         release=api(endpoint)
     actual={a['name']:(a.get('digest'),a['size']) for a in release['assets']}
     assert actual==expected,'GitHub asset digest/size verification failed; draft retained'
-    if release['draft']:write_api(endpoint,'PATCH',{'draft':False,'prerelease':False,'make_latest':'true'})
+    if release['draft']:
+        write_api(endpoint,'PATCH',{'draft':False,'prerelease':False,'make_latest':'true'})
+    elif api('repos/'+REPOSITORY+'/releases/latest')['tag_name'] != tag:
+        write_api(endpoint,'PATCH',{'make_latest':'true'})
     latest={}
     for attempt in range(6):
         latest=api('repos/'+REPOSITORY+'/releases/latest')
